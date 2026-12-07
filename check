@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Offline check for thirteenf-table-check: unit tests, then the CLI on the committed samples.
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+python3 -B -m thirteenf_table_check samples/clean-table.xml --summary samples/clean-summary.xml --prices samples/prices.csv >/dev/null || fail=1
+python3 -B -m thirteenf_table_check samples/thousands-table.xml --prices samples/prices.csv >/dev/null
+[ $? -eq 1 ] || { echo "expected exit 1 for thousands-table.xml"; fail=1; }
+python3 -B -m thirteenf_table_check samples/malformed.xml >/dev/null 2>&1
+[ $? -eq 2 ] || { echo "expected exit 2 for malformed.xml"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
