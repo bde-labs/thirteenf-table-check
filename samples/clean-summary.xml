@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/thirteenffiler">
+  <formData>
+    <summaryPage>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+        </otherManager2>
+        <otherManager2>
+          <sequenceNumber>2</sequenceNumber>
+        </otherManager2>
+      </otherManagers2Info>
+      <tableEntryTotal>5</tableEntryTotal>
+      <tableValueTotal>780000</tableValueTotal>
+    </summaryPage>
+  </formData>
+</edgarSubmission>
